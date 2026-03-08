@@ -1,0 +1,15 @@
+best_episode_reward: -35.95601450885306
+best_action_multipliers:
+- 0.894885241985321
+- 0.6629598140716553
+- 0.6136447787284851
+- 1.3727656602859497
+best_found_parameters:
+  resource_diffusion: 0.08948852866888046
+  resource_regen_rich: 0.029833192005753517
+  toxin_decay: 0.11045606434345245
+  public_good_diffusion: 0.3020084500312805
+reward_definition:
+  base: -MSE(sim_pop, target_sigmoid)
+  stability_bonus: +1 per stationary step within 10% of K
+  catastrophe_penalty: -10000 if extinction or population > 1.2K

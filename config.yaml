@@ -1,0 +1,148 @@
+﻿output:
+  results_dir: "."
+  charts_dir: "charts"
+  keep_mutant_columns: 40
+
+tier1:
+  random_seed: 42
+  initial_population: 220
+  birth_rate: 0.22
+  death_rate: 0.14
+  generations: 120
+
+tier2:
+  random_seed: 42
+  initial_population: 240
+  base_birth_rate: 0.24
+  base_death_rate: 0.10
+  generations: 160
+  carrying_capacity: 2500
+  initial_resource: 1300.0
+  resource_regeneration: 60.0
+  resource_use_per_cell: 0.45
+  initial_health: 0.86
+
+# Legacy Tier 3 (dictionary-agent implementation)
+tier3:
+  random_seed: 7
+  grid_width: 50
+  grid_height: 50
+  environment_type: "resource-rich"          # resource-rich | resource-depleted
+  carrying_capacity: 1800
+  time_steps: 450
+
+  # Time calibration for report consistency:
+  # if step_minutes=3 and one generation~24 min, generation_time_steps ~= 8
+  generation_time_steps: 8
+  step_minutes: 3.0
+
+  initial_population: 280
+  initial_genotype_mix:
+    WT: 0.62
+    RES: 0.22
+    COOP: 0.16
+
+  monod_half_sat: 0.28
+  base_uptake: 0.075
+
+  resource_regen_rich: 0.045
+  resource_regen_depleted: 0.022
+  resource_noise: 0.006
+  resource_diffusion: 0.10
+  resource_cap: 2.8
+  resource_feedback_strength: 0.58
+  resource_regen_floor_fraction: 0.32
+
+  antibiotic_mode: "gradual"                 # none | gradual | spike
+  antibiotic_start_step: 150
+  antibiotic_ramp_steps: 170
+  antibiotic_peak: 0.70
+  antibiotic_spike_step: 220
+  antibiotic_spike_height: 0.90
+  antibiotic_spike_decay: 0.03
+
+  mutation_rate: 0.02
+  mutation_std: 0.055
+  base_death_rate: 0.008
+  hgt_base_rate: 0.08
+
+  quorum_weight_density: 0.70
+  quorum_weight_public_good: 0.30
+
+  motility_prob: 0.18
+  motility_gain_threshold: 0.04
+  dormancy_health_threshold: 0.45
+  starvation_threshold: 0.06
+  min_division_resource: 0.10
+
+  public_good_decay: 0.08
+  public_good_diffusion: 0.22
+  toxin_decay: 0.18
+  toxin_diffusion: 0.16
+
+  snapshot_interval: 25
+
+# New high-performance SoA simulator config (optimized_simulate.py)
+tier3_optimized:
+  random_seed: 7
+  grid_width: 150
+  grid_height: 150
+  environment_type: "resource-rich"
+  carrying_capacity: 20000
+  time_steps: 1200
+
+  # Biologically calibrated temporal assumptions
+  step_minutes: 3.0
+  reference_generation_minutes: 25.0
+  min_division_minutes: 22.0
+
+  initial_population: 2500
+  initial_genotype_mix:
+    WT: 0.62
+    RES: 0.23
+    COOP: 0.15
+
+  monod_half_sat: 0.28
+  base_uptake: 0.065
+
+  resource_regen_rich: 0.045
+  resource_regen_depleted: 0.022
+  resource_noise: 0.006
+  resource_diffusion: 0.10
+  resource_cap: 2.8
+  resource_feedback_strength: 0.58
+  resource_regen_floor_fraction: 0.32
+
+  antibiotic_mode: "gradual"
+  antibiotic_start_step: 200
+  antibiotic_ramp_steps: 250
+  antibiotic_peak: 0.72
+  antibiotic_spike_step: 300
+  antibiotic_spike_height: 0.90
+  antibiotic_spike_decay: 0.03
+
+  mutation_rate: 0.015
+  mutation_std: 0.05
+  max_effective_mutation_rate: 0.10
+  base_death_rate: 0.006
+  hgt_base_rate: 0.08
+  hgt_blend: 0.35
+
+  quorum_weight_density: 0.70
+  quorum_weight_public_good: 0.30
+
+  dormancy_health_threshold: 0.45
+  starvation_threshold: 0.06
+  min_division_resource: 0.10
+
+  cooperation_field_bonus: 0.20
+  antibiotic_stress_coeff: 0.30
+  toxin_stress_coeff: 0.16
+  crowding_penalty_coeff: 0.14
+
+  public_good_decay: 0.08
+  public_good_diffusion: 0.22
+  toxin_decay: 0.18
+  toxin_diffusion: 0.16
+
+  snapshot_interval: 30
